@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLUG.AI — The AI Money Printer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root{--black:#050505;--white:#f0ede6;--yellow:#FFE033;--red:#FF2D2D;--gray:#1a1a1a;--mid:#2a2a2a;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+        body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:100;opacity:0.3;}
+        nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff0f;backdrop-filter:blur(20px);background:rgba(5,5,5,0.85);}
+        .logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:4px;color:var(--yellow);}
+        .logo span{color:var(--white);}
+        .nav-cta{background:var(--yellow);color:var(--black);padding:10px 24px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;border:none;cursor:pointer;transition:background 0.2s,transform 0.2s;text-decoration:none;}
+        .nav-cta:hover{background:var(--red);color:var(--white);transform:scale(1.04);}
+        .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 40px 80px;position:relative;overflow:hidden;}
+        .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 50%,rgba(255,224,51,.06) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 10% 80%,rgba(255,45,45,.04) 0%,transparent 60%);}
+        .ticker{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--yellow);text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp .6s ease .2s forwards;}
+        .ticker::before{content:'';width:32px;height:1px;background:var(--yellow);}
+        .hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,14vw,180px);line-height:.9;letter-spacing:-2px;text-transform:uppercase;opacity:0;animation:fadeUp .8s ease .3s forwards;}
+        .hero h1 .outline{-webkit-text-stroke:2px var(--white);color:transparent;}
+        .hero h1 .yellow{color:var(--yellow);}
+        .hero-sub{max-width:560px;margin-top:32px;font-size:18px;line-height:1.7;color:#ffffff80;opacity:0;animation:fadeUp .8s ease .5s forwards;}
+        .hero-sub strong{color:var(--white);}
+        .hero-actions{margin-top:48px;display:flex;align-items:center;gap:32px;opacity:0;animation:fadeUp .8s ease .7s forwards;flex-wrap:wrap;}
+        .btn-primary{background:var(--yellow);color:var(--black);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;padding:18px 48px;border:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s;text-decoration:none;display:inline-block;}
+        .btn-primary::after{content:'';position:absolute;inset:0;background:var(--red);transform:translateX(-101%);transition:transform .3s ease;z-index:0;}
+        .btn-primary:hover::after{transform:translateX(0);}
+        .btn-primary:hover{transform:scale(1.02);}
+        .btn-primary span{position:relative;z-index:1;}
+        .price-badge{font-family:'Space Mono',monospace;font-size:13px;color:#ffffff60;}
+        .price-badge strong{font-size:28px;color:var(--yellow);display:block;}
+        .marquee-wrap{border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10;padding:16px 0;overflow:hidden;background:var(--gray);}
+        .marquee-track{display:flex;animation:marquee 20s linear infinite;white-space:nowrap;}
+        .marquee-item{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;color:#ffffff30;padding:0 40px;text-transform:uppercase;}
+        .marquee-item.hl{color:var(--yellow);}
+        @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+        .section{padding:100px 40px;max-width:1200px;margin:0 auto;}
+        .section-tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--yellow);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+        .section-tag::before{content:'//';opacity:.4;}
+        .section h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,7vw,96px);line-height:.95;letter-spacing:-1px;margin-bottom:24px;}
+        .pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;margin-top:56px;}
+        .pain-card{background:var(--gray);padding:36px 28px;border-left:3px solid transparent;transition:border-color .3s,background .3s;position:relative;overflow:hidden;}
+        .pain-card:hover{border-left-color:var(--yellow);background:#222;}
+        .pain-card .num{font-family:'Bebas Neue',sans-serif;font-size:72px;color:#ffffff07;position:absolute;top:10px;right:16px;line-height:1;}
+        .pain-card h3{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:1px;color:var(--yellow);margin-bottom:10px;text-transform:uppercase;}
+        .pain-card p{font-size:14px;line-height:1.7;color:#ffffff70;}
+        .methods-section{background:var(--gray);padding:100px 0;}
+        .methods-inner{max-width:1200px;margin:0 auto;padding:0 40px;}
+        .methods-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;margin-top:56px;}
+        .method-card{background:var(--black);padding:36px 32px;position:relative;overflow:hidden;transition:transform .3s;}
+        .method-card:hover{transform:translateY(-4px);}
+        .method-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+        .method-card:hover::before{transform:scaleX(1);}
+        .method-icon{font-size:28px;margin-bottom:16px;display:block;}
+        .method-card h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;margin-bottom:10px;}
+        .method-card p{font-size:13px;line-height:1.8;color:#ffffff60;}
+        .method-earn{margin-top:16px;font-family:'Space Mono',monospace;font-size:11px;color:var(--yellow);letter-spacing:1px;}
+        .pricing-section{background:var(--yellow);padding:100px 40px;text-align:center;position:relative;overflow:hidden;}
+        .pricing-section::before{content:'PLUG.AI';font-family:'Bebas Neue',sans-serif;font-size:260px;color:rgba(0,0,0,.05);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;}
+        .pricing-section h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,10vw,110px);color:var(--black);line-height:.9;letter-spacing:-2px;position:relative;}
+        .pricing-section .sub{font-size:16px;color:rgba(0,0,0,.55);margin-top:14px;font-family:'Space Mono',monospace;position:relative;}
+        .big-price{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,18vw,190px);color:var(--black);line-height:1;position:relative;display:block;margin:24px 0;}
+        .btn-dark{background:var(--black);color:var(--yellow);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;padding:20px 60px;border:none;cursor:pointer;transition:background .2s,transform .2s;}
+        .btn-dark:hover{background:var(--red);color:var(--white);transform:scale(1.03);}
+        .guarantee{margin-top:20px;font-family:'Space Mono',monospace;font-size:11px;color:rgba(0,0,0,.45);letter-spacing:2px;position:relative;}
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;align-items:center;justify-content:center;}
+        .modal-overlay.active{display:flex;}
+        .modal{background:var(--black);border:1px solid #ffffff15;max-width:480px;width:90%;padding:48px 40px;position:relative;}
+        .modal-close{position:absolute;top:16px;right:20px;background:none;border:none;color:#ffffff60;font-size:22px;cursor:pointer;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;}
+        .modal-close:hover{color:var(--yellow);}
+        .modal h2{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--white);letter-spacing:1px;margin-bottom:6px;}
+        .modal .modal-price{font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--yellow);line-height:1;margin-bottom:24px;}
+        .modal-includes{margin-bottom:28px;}
+        .modal-includes p{font-family:'Space Mono',monospace;font-size:11px;color:#ffffff50;letter-spacing:1px;margin-bottom:8px;text-transform:uppercase;}
+        .modal-includes ul{list-style:none;}
+        .modal-includes ul li{font-size:13px;color:#ffffffcc;padding:6px 0;border-bottom:1px solid #ffffff08;display:flex;align-items:center;gap:10px;}
+        .modal-includes ul li::before{content:' ✓ ';color:var(--yellow);font-weight:700;font-size:12px;}
+        .form-group{margin-bottom:16px;}
+        .form-group label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:#ffffff50;text-transform:uppercase;display:block;margin-bottom:6px;}
+        .form-group input{width:100%;background:#1a1a1a;border:1px solid #ffffff15;color:var(--white);padding:12px 14px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;}
+        .form-group input:focus{border-color:var(--yellow);}
+        .pay-btn{width:100%;background:var(--yellow);color:var(--black);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;padding:18px;border:none;cursor:pointer;margin-top:8px;transition:background .2s,transform .2s;position:relative;}
+        .pay-btn:hover{background:var(--red);color:var(--white);}
+        .pay-btn.loading{opacity:.7;pointer-events:none;}
+        .modal-note{font-family:'Space Mono',monospace;font-size:10px;color:#ffffff30;text-align:center;margin-top:12px;letter-spacing:1px;}
+        .success-screen{display:none;text-align:center;}
+        .success-screen.active{display:block;}
+        .pay-form.hidden{display:none;}
+        .success-screen h3{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--yellow);margin-bottom:12px;}
+        .success-screen p{font-size:14px;color:#ffffff80;line-height:1.7;margin-bottom:24px;}
+        .download-btn{background:var(--yellow);color:var(--black);font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;padding:16px 40px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s;}
+        .download-btn:hover{background:var(--red);color:var(--white);}
+        .faq-section{padding:100px 40px;max-width:800px;margin:0 auto;}
+        .faq-item{border-bottom:1px solid #ffffff10;padding:24px 0;cursor:pointer;}
+        .faq-q{font-family:'Space Mono',monospace;font-size:13px;color:var(--white);display:flex;justify-content:space-between;align-items:center;gap:20px;}
+        .faq-toggle{color:var(--yellow);font-size:20px;flex-shrink:0;transition:transform .3s;}
+        .faq-a{font-size:14px;color:#ffffff60;line-height:1.8;margin-top:14px;display:none;}
+        .faq-item.open .faq-a{display:block;}
+        .faq-item.open .faq-toggle{transform:rotate(45deg);}
+        footer{background:var(--gray);padding:56px 40px;text-align:center;border-top:1px solid #ffffff08;}
+        .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:6px;color:var(--yellow);margin-bottom:12px;}
+        footer p{font-family:'Space Mono',monospace;font-size:11px;color:#ffffff30;letter-spacing:2px;}
+        .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+        .reveal.visible{opacity:1;transform:translateY(0);}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+        @media(max-width:768px){nav{padding:14px 20px;}.hero{padding:90px 20px 60px;}.section{padding:72px 20px;}.methods-inner{padding:0 20px;}.pricing-section{padding:72px 20px;}.faq-section{padding:72px 20px;}footer{padding:40px 20px;}.hero-actions{flex-direction:column;align-items:flex-start;}.modal{padding:32px 24px;}}
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">PLUG<span>.AI</span></div>
+        <div style="display:flex;gap:24px;align-items:center;">
+            <a href="#methods" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:#ffffff50;text-decoration:none;text-transform:uppercase;" class="hide-mobile">What's Inside</a>
+            <button class="nav-cta" onclick="openModal()">GET IT — $1.99</button>
+        </div>
+    </nav>
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="ticker">The AI Money Printer — Digital Guide</div>
+        <h1>STOP<br><span class="outline">WATCHING</span><br><span class="yellow">GET PAID.</span></h1>
+        <p class="hero-sub">Everybody's talking about AI making people rich.<br><strong>This is the actual playbook.</strong> 7 real methods. Step by step. No fluff. Less than a coffee.</p>
+        <div class="hero-actions">
+            <button class="btn-primary" onclick="openModal()"><span>GET THE PLUG — $1.99</span></button>
+            <div class="price-badge"><strong>$1.99</strong>instant download after payment</div>
+        </div>
+    </section>
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <span class="marquee-item hl">Real Methods</span><span class="marquee-item">•</span>
+            <span class="marquee-item">Make Money With AI</span><span class="marquee-item">•</span>
+            <span class="marquee-item hl">$1.99 Only</span><span class="marquee-item">•</span>
+            <span class="marquee-item">Instant Download</span><span class="marquee-item">•</span>
+            <span class="marquee-item hl">No Fluff</span><span class="marquee-item">•</span>
+            <span class="marquee-item">Zero Experience Needed</span><span class="marquee-item">•</span>
+        </div>
+    </div>
+    <section class="pricing-section" id="pricing">
+        <h2>THE WHOLE PLAYBOOK.</h2>
+        <p class="sub">7 real AI money methods. Step by step. Instant download.</p>
+        <span class="big-price">$1.99</span>
+        <br>
+        <button class="btn-dark" onclick="openModal()">GET INSTANT ACCESS</button>
+        <p class="guarantee" style="margin-top:16px;"> ✓ Instant download &nbsp; • &nbsp; Works on any device &nbsp; • &nbsp; No subscription</p>
+    </section>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">✕ CLOSE</button>
+            <div class="pay-form" id="payForm">
+                <h2>ALMOST THERE</h2>
+                <div class="modal-price">$1.99</div>
+                <div class="modal-includes">
+                    <p>You're getting:</p>
+                    <ul>
+                        <li>The AI Money Printer PDF Guide</li>
+                        <li>7 Step-by-step money methods</li>
+                        <li>Instant download after payment</li>
+                    </ul>
+                </div>
+                <div class="form-group">
+                    <label>Your Email (for receipt)</label>
+                    <input type="email" id="emailInput" placeholder="you@email.com">
+                </div>
+                <button class="pay-btn" id="payBtn" onclick="processPayment()">PAY $1.99 & DOWNLOAD</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STRIPE_LINK = 'https://buy.stripe.com/bJe00jcipfSBcWDePg5c400';
+        
+        function openModal(){document.getElementById('modal').classList.add('active');document.body.style.overflow='hidden';}
+        function closeModal(){document.getElementById('modal').classList.remove('active');document.body.style.overflow='';}
+        
+        function processPayment(){
+            const email = document.getElementById('emailInput').value.trim();
+            if(!email || !email.includes('@')){alert('Please enter a valid email address.');return;}
+            window.location.href = STRIPE_LINK + '?prefilled_email=' + encodeURIComponent(email);
+        }
+    </script>
+</body>
+</html>
